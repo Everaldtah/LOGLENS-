@@ -1,0 +1,32 @@
+# Secrets (never commit)
+.env
+*.env
+!.env.example
+Secrets.xcconfig
+*.p8
+*.p12
+*.mobileprovision
+GoogleService-Info.plist
+
+# Xcode / Swift
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+.build/
+.swiftpm/
+Package.resolved
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
