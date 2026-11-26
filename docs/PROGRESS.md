@@ -12,10 +12,16 @@ Legend: [x] done · [ ] to do · `NEEDS-MAC` needs Xcode or a device to verify �
 - [ ] `swift test` green — `CI` (written on Windows with no Swift toolchain; first run is in GitHub Actions)
 - [ ] Repo visibility: superprompt says private, repo appears public — Everald to decide
 
-## M1 iOS shell on mock data
-- [ ] XcodeGen project, tab bar, design system, mock data
-- [ ] Builds in CI (macOS runner)
-- [ ] `NEEDS-MAC` run on simulator; check dark mode and Dynamic Type
+## M1 iOS shell on mock data (branch `m1-ios-shell`)
+- [x] XcodeGen `project.yml`, Makefile, Swift 6 strict concurrency
+- [x] Tab bar: Alerts, Report, Devices, Settings, all on `MockAPIClient`
+- [x] Design system: accent, spacing, severity colours/badges, risk band colours, shared `LoadableView` (loading / error + retry / empty)
+- [x] Report: risk gauge, 5-week trend (Swift Charts), top risks, Cyber Essentials hints
+- [x] Settings: business picker (groundwork for M8), plan + monthly cost, connected services status
+- [x] App unit tests (`AppModelTests`), SwiftUI previews on every screen
+- [ ] Builds and tests pass in CI (macOS runner) — `CI`
+- [ ] `NEEDS-MAC` run on simulator; check dark mode, Dynamic Type (AX5), VoiceOver labels
+- [ ] Merge `m1-ios-shell` → `main` via PR once CI is green
 
 ## M2 Alerts feed and detail
 - [ ] Filters, pull to refresh, detail screen, step completion, resolve/snooze, Get expert help stub, SwiftData cache
