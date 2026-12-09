@@ -7,11 +7,13 @@ import LogLensKit
 @Observable
 final class AppModel {
     let api: any APIClient
+    let alerts: AlertsStore
     private(set) var tenants: Loadable<[Tenant]> = .idle
     var selectedTenantID: String
 
     init(api: any APIClient, selectedTenantID: String = MockData.primaryTenantID) {
         self.api = api
+        self.alerts = AlertsStore(api: api)
         self.selectedTenantID = selectedTenantID
     }
 
