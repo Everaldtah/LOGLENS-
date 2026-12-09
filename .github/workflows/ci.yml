@@ -14,3 +14,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test
         run: swift test --package-path packages/LogLensKit
+
+  ios:
+    name: iOS app (build + test, macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build and test
+        working-directory: ios
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+( Pro)?' || echo "iPhone 16")
+          xcodebuild test -project LogLens.xcodeproj -scheme LogLens \
+            -destination "platform=iOS Simulator,name=$SIM" \
+            CODE_SIGNING_ALLOWED=NO
