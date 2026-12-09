@@ -2,37 +2,34 @@
 
 _Rewritten at the end of every session._
 
-**Session:** 2026-11-26 · Windows laptop (no Swift, Xcode, Python or Docker available)
-**Current branch:** `m1-ios-shell` (branched from `main` after the M0 commit)
-**Last commit:** see `git log -1` (session handoff commit on `m1-ios-shell`)
+**Session:** 2026-12-09 · Windows PC (no Xcode; GitHub Actions is the compiler)
+**Current branch:** `main`
+**Last commit:** see `git log -1` (session handoff commit)
 
 ## Done this session
-- **M0** on `main`: repo layout, docs, `.gitignore`/`.gitattributes`, CI, `LogLensKit` (models, `APIClient`,
-  `MockAPIClient`, realistic fixtures for 3 tenants, UK formatting, plain-English helpers) with XCTest suites.
-- **M1** on `m1-ios-shell`: XcodeGen project, 4-tab SwiftUI shell on mock data, design system,
-  shared loading/error/empty handling, report chart, settings with business picker, app unit tests.
-- CI now has a macOS job that generates the project, builds and runs the app tests.
+- **M1** merged (PR #1). **M2** merged (PR #2): alert filters, plain-English detail screen, step completion,
+  resolve / remind me later / reopen, "Get expert help" stub, open-alert badge, tests. CI green on Linux and macOS.
+- App icon (`tools/make_icon.py`), privacy manifest, export-compliance key.
+- Apple: bundle ID `com.everaldtah.loglens`, App Store Connect app **LogLens** (id 6845265998),
+  internal TestFlight group "LogLens testers" with Everald as tester.
+- **TestFlight build 0.1.0 (1) uploaded and ready for internal testing** (`testflight.yml`, run 48425529565).
 
 ## Half-done / unverified
-- **Nothing has been compiled yet.** It was written without a Swift toolchain. GitHub Actions is the first build.
-  Expect a small number of compile fixes on the first run.
-- `gh` CLI is not installed on this laptop, so no PR has been opened.
+- Not yet opened on a real iPhone. CI ran the unit tests on a simulator only; nobody has looked at the screens.
+- Apple warning ITMS-90725 on the upload: built with the iOS 26.2 SDK (Xcode 26.3). Uploads need the iOS 27 SDK
+  from April 2027. Not blocking today.
 
 ## Next 3 steps
-1. Check the CI run on both branches; fix any compile or test failures.
-2. Open PR `m1-ios-shell` → `main`, squash-merge when green. On the Mac: `cd ios && make gen && open LogLens.xcodeproj`,
-   run on simulator, check dark mode and largest Dynamic Type.
-3. Start **M2** (branch `m2-alerts-feed`): severity/status filters, alert detail screen in the plain-English format,
-   step completion, resolve/snooze, "Get expert help" stub, SwiftData offline cache, offline banner.
+1. Install from TestFlight on the iPhone; check dark mode, largest text size and VoiceOver on Alerts and the detail screen.
+2. **M3**: finish the weekly report (actions completed, share as PDF).
+3. **M4** backend MVP (FastAPI + Postgres). Needs a decision on hosting first (costs money: ask Everald).
 
 ## Open questions for Everald
-- Repo `Everaldtah/LOGLENS-` appears to be **public**. The superprompt asks for private. Make it private?
-- Bundle ID `uk.loglens.app` is a placeholder. Confirm the real one before M7 (push) / M10 (TestFlight).
+- Repo is public. Make it private before backend work? (macOS CI minutes are free only while public.)
+- Move the TestFlight workflow to an Xcode 27 runner before April 2027.
 
 ## Commands you may need
 ```sh
-# This laptop: install GitHub CLI for PRs
-winget install --id GitHub.cli -e && gh auth login
-# Mac
-brew install xcodegen && cd ios && make gen && make test
+gh workflow run testflight.yml --ref main -f upload=true    # new TestFlight build (build number = run number)
+python tools/make_icon.py                                   # redraw the app icon
 ```
